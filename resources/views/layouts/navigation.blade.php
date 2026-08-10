@@ -15,6 +15,24 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @auth
+                        @if(Auth::user()->role === 'admin')
+                            <div class="hidden sm:flex sm:items-center sm:ml-6 space-x-4">
+                                <x-nav-link :href="route('admin.classes.index')" :active="request()->routeIs('admin.classes.*')">
+                                    Kelas
+                                </x-nav-link>
+                                <x-nav-link :href="route('admin.subjects.index')" :active="request()->routeIs('admin.subjects.*')">
+                                    Mapel
+                                </x-nav-link>
+                                <x-nav-link :href="route('admin.students.index')" :active="request()->routeIs('admin.students.*')">
+                                    Siswa
+                                </x-nav-link>
+                                <x-nav-link :href="route('admin.teachers.index')" :active="request()->routeIs('admin.teachers.*')">
+                                    Guru
+                                </x-nav-link>
+                            </div>
+                        @endif
+                    @endauth
                 </div>
             </div>
 
