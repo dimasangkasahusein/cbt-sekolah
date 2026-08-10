@@ -17,7 +17,7 @@
                     </x-nav-link>
                     @auth
                         @if(Auth::user()->role === 'admin')
-                            <div class="hidden sm:flex sm:items-center sm:ml-6 space-x-4">
+                            <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <x-nav-link :href="route('admin.classes.index')" :active="request()->routeIs('admin.classes.*')">
                                     Kelas
                                 </x-nav-link>
@@ -30,6 +30,11 @@
                                 <x-nav-link :href="route('admin.teachers.index')" :active="request()->routeIs('admin.teachers.*')">
                                     Guru
                                 </x-nav-link>
+                                @if(Auth::user()->role === 'admin' || Auth::user()->role === 'guru')
+                                    <x-nav-link :href="route('guru.banks.index')" :active="request()->routeIs('guru.banks.*')">
+                                        Bank Soal
+                                    </x-nav-link>
+                                @endif
                             </div>
                         @endif
                     @endauth

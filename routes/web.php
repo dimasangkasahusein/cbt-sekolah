@@ -7,7 +7,8 @@ use App\Http\Controllers\Admin\ClassController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
-
+use App\Http\Controllers\Guru\QuestionBankController;
+use App\Http\Controllers\Guru\QuestionController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -37,6 +38,19 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('teachers', TeacherController::class)->except(['show']);
     Route::patch('teachers/{teacher}/activate', [TeacherController::class, 'activate'])->name('teachers.activate');
 });
+
+Route::middleware(['auth', 'role:admin,guru'])->prefix('guru')->name('guru.')->group(function () {
+    Route::resource('banks', QuestionBankController::class)->except(['show']);
+    Route::patch('banks/{bank}/activate', [QuestionBankController::class, 'activate'])->name('banks.activate');
+
+    Route::get('banks/{bank}/questions', [QuestionController::class, 'index'])->name('questions.index');
+    Route::get('banks/{bank}/questions/create', [QuestionController::class, 'create'])->name('questions.create');
+    Route::post('banks/{bank}/questions', [QuestionController::class, 'store'])->name('questions.store');
+    Route::get('banks/{bank}/questions/{question}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
+    Route::put('banks/{bank}/questions/{question}', [QuestionController::class, 'update'])->name('questions.update');
+    Route::delete('banks/{bank}/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+});
+
 
 Route::get('/dashboard/admin', function () {
     return view('dashboard.admin');
